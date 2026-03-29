@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Votação</title>
+
+  <style>
+    body {
+      background-color: rgb(141, 199, 226);
+      color: black;
+      letter-spacing: 2px;
+      opacity: 0;
+      margin: 0;
+      border: 20px solid black;
+      animation: fadeIn 2s ease-in-out forwards;
+      text-align: center;
+      font-family: Arial;
+    }
+
+    video {
+      width: 800px;
+      max-width: 90%;
+      outline: 10px solid rgba(0, 0, 0, 0.4);
+      margin-top: 20px;
+    }
+
+    .votacao button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      background: black;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .votacao button:hover {
+      opacity: 0.8;
+    }
+
+    .votacao button:active {
+      transform: scale(0.9);
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Votação</h1>
+
+  <video src="gojo.mp4" autoplay muted loop controls></video>
+
+  <h2>Você gostou do vídeo?</h2>
+
+  <hr>
+
+  <div class="votacao">
+    <button onclick="votar(true)">👍 Sim</button>
+    <button onclick="votar(false)">👎 Não</button>
+
+    <p id="resultado">Votos Sim: 0 | Votos Não: 0</p>
+  </div>
+
+  <script>
+    let nome = window.prompt("Digite seu nome:");
+    alert("Olá, " + nome);
+
+    let votoSim = 0;
+    let votoNao = 0;
+
+    function votar(sim) {
+      if (sim) {
+        votoSim++;
+      } else {
+        votoNao++;
+      }
+
+      document.getElementById("resultado").textContent =
+        "Votos Sim: " + votoSim + " | Votos Não: " + votoNao;
+    }
+  </script>
+
+</body>
+</html>
